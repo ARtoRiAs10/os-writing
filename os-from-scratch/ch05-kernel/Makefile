@@ -18,7 +18,7 @@ ASM = nasm
 # -m32: generate 32-bit code
 # -O2: optimize (helps with code size)
 # -Wall: enable warnings
-CFLAGS  = -ffreestanding -m32 -O2 -Wall -Wextra
+CFLAGS  = -ffreestanding -fno-pie -fno-pic -m32 -O2 -Wall -Wextra -Werror
 LDFLAGS = -m elf_i386
 
 # Source files
@@ -54,7 +54,7 @@ entry/kernel_entry.o: entry/kernel_entry.asm
 
 # ---- Assemble boot sector ----
 boot/boot_sect.bin: boot/boot_sect.asm
-	$(ASM) $< -f bin -o $@
+	$(ASM) $< -f bin -i boot/ -o $@
 
 # ---- Disassemble kernel for debugging ----
 kernel.dis: kernel.bin

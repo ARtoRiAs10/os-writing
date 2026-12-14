@@ -1,9 +1,7 @@
-; ============================================================
-; final-os/kernel/kernel_entry.asm
-; Assembly trampoline: jumps straight to kernel_main() in C
-; ============================================================
 [bits 32]
 [extern kernel_main]
+[global _start]
 
-call kernel_main
-jmp $
+_start:
+    call kernel_main
+    jmp $  ; kernel_main() must not return

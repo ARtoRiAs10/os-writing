@@ -17,6 +17,10 @@
 #include "../ch06-drivers/keyboard/keyboard.h"
 #include "process.h"
 
+/* Helpers defined below (prototypes first: implicit declarations are errors under -Werror). */
+int str_len_local(const char *s);
+void int_to_str(int value, char *buf);
+
 /* ---- Process A: counter ---- */
 static void process_a(void) {
     int count = 0;

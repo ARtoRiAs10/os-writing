@@ -1,0 +1,12 @@
+*.bin
+*.o
+*.dis
+os-image
+kernel.bin
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+*.ppm
+SKILL.md

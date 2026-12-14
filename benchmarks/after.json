@@ -1,0 +1,12 @@
+{
+  "builds_ms": {
+    "ch02-boot-process": 17.53,
+    "ch03-boot-sector": 61.32,
+    "ch04-protected-mode": 28.84,
+    "ch05-kernel": 155.07,
+    "ch06-drivers": 264.71,
+    "ch07-processes": 112.91,
+    "final-os": 414.53
+  },
+  "build_total_1pass_ms": 1054.91
+}

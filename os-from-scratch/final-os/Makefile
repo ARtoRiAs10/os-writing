@@ -8,7 +8,7 @@ LD   = ld
 ASM  = nasm
 QEMU = qemu-system-x86_64
 
-CFLAGS  = -ffreestanding -m32 -O0 -Wall -Wextra -Wno-unused-parameter
+CFLAGS  = -ffreestanding -fno-pie -fno-pic -m32 -O0 -Wall -Wextra -Werror -Wno-unused-parameter
 LDFLAGS = -m elf_i386
 
 KERNEL_OBJS = \

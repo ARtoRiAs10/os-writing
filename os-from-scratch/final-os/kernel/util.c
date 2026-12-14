@@ -36,9 +36,10 @@ int str_ncmp(const char *a, const char *b, int n) {
 void int_to_str(int value, char *buf) {
     if (value == 0) { buf[0]='0'; buf[1]='\0'; return; }
     int i=0, neg=0;
-    if (value<0) { neg=1; value=-value; }
+    unsigned int mag;
+    if (value<0) { neg=1; mag=(unsigned int)(-(value+1))+1u; } else { mag=(unsigned int)value; }
     char tmp[12];
-    while (value>0) { tmp[i++]='0'+(value%10); value/=10; }
+    while (mag>0) { tmp[i++]='0'+(mag%10); mag/=10; }
     int j=0;
     if (neg) buf[j++]='-';
     int k; for (k=i-1;k>=0;k--) buf[j++]=tmp[k];
