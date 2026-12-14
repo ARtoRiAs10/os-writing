@@ -7,7 +7,7 @@
 ;     1. Save boot drive
 ;     2. Set up stack
 ;     3. Print startup banner
-;     4. Load kernel (15 sectors) to 0x1000
+;     4. Load kernel (64 sectors) to 0x1000
 ;     5. Switch to 32-bit Protected Mode
 ;   32-bit Protected Mode:
 ;     6. Clear screen
@@ -23,6 +23,9 @@
 KERNEL_OFFSET equ 0x1000
 
 start:
+    xor ax, ax          ; DS=ES=0: SeaBIOS/QEMU may enter with garbage here,
+    mov ds, ax          ; and every string/disk access below relies on it.
+    mov es, ax
     mov [BOOT_DRIVE], dl
     mov bp, 0x9000
     mov sp, bp
@@ -37,7 +40,7 @@ load_kernel:
     mov bx, MSG_LOAD
     call print_string
     mov bx, KERNEL_OFFSET
-    mov dh, 31
+    mov dh, 53  ; sectors to load (loop loader handles track crossings)
     mov dl, [BOOT_DRIVE]
     call disk_load
     ret

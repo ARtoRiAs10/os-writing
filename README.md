@@ -50,14 +50,26 @@ make boot-final     # boot final-os in QEMU (graphical window)
 | `ld: cannot find entry symbol _start` (entry by -Ttext luck) | Explicit `_start` export in every kernel entry stub | Adding `[global _start]` + label in all `kernel_entry.asm` |
 | Freestanding links broke under Ubuntu gcc PIE defaults (`_GLOBAL_OFFSET_TABLE_` undefined) | Correct flat-binary kernels | `-fno-pie -fno-pic` in all kernel CFLAGS |
 | `int_to_str(INT_MIN)` was UB | Correct `"-2147483648"` (host-tested) | Unsigned-magnitude conversion in `util.c` |
-| No verification a kernel actually boots | Headless QEMU screendump asserts rendered text (ch02/ch05/final) | Monitor-socket screendump + PPM pixel analysis in pytest/BDD |
+| No verification a kernel actually boots | Headless QEMU screendump asserts rendered text (ch03 hello + ch05 kernel) | Monitor-socket screendump + PPM pixel/size analysis in pytest/BDD |
+| `print_string` clobbered its own pointer (BH=0 zeroed BX high byte) — real-mode text printed garbage | All real-mode prints correct (`Hello, OS World!` verified on screen) | Rewriting the routine to use SI/lodsb as the pointer in every copy |
+| final-os kernel silently truncated by 31-sector load | Sector-at-a-time loader + per-kernel sector counts (final-os now faults later, in init — tracked) | Geometry-walking disk_load loop; counts sized to each kernel (final 53) |
 | No host-side tests for kernel logic | `util` + SFS filesystem unit-tested on the host with mocked ATA/screen | `tests/host/` C suites compiled and run by pytest |
+
+## Playground (free)
+
+`streamlit_app.py` (repo root) is a chapter explorer with **real QEMU boot
+screenshots** (ch03 hello-string, ch05 C kernel). Deploy free on
+Streamlit Community Cloud: main file `streamlit_app.py`, root
+`requirements.txt` provides Streamlit. final-os has no screenshot — it
+currently faults in early init (see AUDIT) and none was faked.
 
 ## Deployment
 
 There's no server to deploy — this is bootable disk images. Reproducible
 build/boot environment is provided as a Docker image (`docker build .`),
-and CI builds every chapter + boots smokes on each PR. See
+and CI builds every chapter + boots smokes on each PR. A free
+**Streamlit playground** (chapter explorer + real QEMU boot screenshots)
+is configured for Streamlit Community Cloud at the repo root — see
 [docs/deployment.md](docs/deployment.md).
 
 ## Security (OWASP)

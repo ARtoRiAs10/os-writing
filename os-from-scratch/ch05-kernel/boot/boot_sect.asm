@@ -22,6 +22,9 @@
 KERNEL_OFFSET equ 0x1000   ; Address where kernel will be loaded
 
 start:
+    xor ax, ax          ; DS=ES=0: SeaBIOS/QEMU may enter with garbage here,
+    mov ds, ax          ; and every string/disk access below relies on it.
+    mov es, ax
     ; Save boot drive (BIOS passes this in DL)
     mov [BOOT_DRIVE], dl
 

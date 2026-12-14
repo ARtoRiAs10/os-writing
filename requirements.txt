@@ -1,0 +1,2 @@
+# Streamlit Cloud playground only (streamlit_app.py).
+streamlit>=1.51.0

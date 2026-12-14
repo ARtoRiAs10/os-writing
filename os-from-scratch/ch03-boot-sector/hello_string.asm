@@ -13,6 +13,9 @@
 [bits 16]
 
 start:
+    xor ax, ax
+    mov ds, ax
+    mov es, ax
     ; --- Stack setup ---
     ; Place stack safely at 0x9000, well above our code and BIOS areas.
     ; The stack grows DOWNWARD, so setting bp=sp=0x9000 leaves plenty of room.

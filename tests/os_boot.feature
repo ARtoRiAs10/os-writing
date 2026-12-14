@@ -3,12 +3,12 @@ Feature: OS-from-scratch kernels boot
   I want every stage to build clean and boot in QEMU
   So that I know each chapter actually works
 
-  Scenario: Final OS boots and displays text
-    Given the final-os image is built
+  Scenario: Chapter 5 C kernel boots and displays text
+    Given the ch05-kernel image is built
     When it boots in QEMU for a few seconds
     Then the VGA screen shows rendered text
 
-  Scenario: Chapter 2 raw boot sector boots
-    Given the ch02 boot sector is built
+  Scenario: Chapter 3 hello-string demo boots and displays text
+    Given the ch03 hello_string image is built
     When it boots in QEMU for a few seconds
     Then the VGA screen shows rendered text

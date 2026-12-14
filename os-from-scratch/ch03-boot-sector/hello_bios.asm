@@ -24,6 +24,9 @@
 [bits 16]               ; We are in 16-bit real mode.
 
 start:
+    xor ax, ax
+    mov ds, ax
+    mov es, ax
     ; Set up a small stack above our boot sector.
     ; 0x9000 is safely away from BIOS and our code.
     mov bp, 0x9000

@@ -19,6 +19,9 @@
 [bits 16]
 
 start:
+    xor ax, ax
+    mov ds, ax
+    mov es, ax
     ; Save boot drive (BIOS puts it in DL)
     mov [BOOT_DRIVE], dl
 

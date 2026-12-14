@@ -20,5 +20,13 @@ Extract an image artifact from the image if you want to boot it elsewhere:
 ## Verification
 CI installs the same toolchain, builds every chapter with `-Werror`, and
 runs headless QEMU boot smokes asserting rendered VGA text
-(`make test`). Bare-metal targets can't be "deployed" to Vercel/Streamlit/
-PaaS — QEMU locally or on any Linux VM is the runtime.
+(`make test`). Bare-metal targets can't be "deployed" to Vercel/PaaS —
+QEMU locally or on any Linux VM is the runtime.
+
+## Streamlit playground (free showcase)
+`streamlit_app.py` at the repo root shows the chapters with real QEMU
+boot screenshots (ch03 hello-string: "Hello, OS World!", ch05: the C
+kernel banner). Deploy free on Streamlit Community Cloud: main file
+`streamlit_app.py` (root `requirements.txt` provides Streamlit). final-os
+intentionally has no screenshot: it builds clean but currently faults
+during early init (see AUDIT.md).
