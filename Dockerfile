@@ -1,5 +1,5 @@
 # Reproducible build+boot environment for all chapters.
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:26.04 AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential gcc-multilib nasm qemu-system-x86 python3 \
     && rm -rf /var/lib/apt/lists/*
