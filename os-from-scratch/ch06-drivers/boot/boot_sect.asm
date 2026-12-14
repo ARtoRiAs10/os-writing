@@ -23,11 +23,11 @@ load_kernel:
     call disk_load
     ret
 
-%include "../../ch03-boot-sector/print/print_string.asm"
-%include "../../ch03-boot-sector/disk/disk_load.asm"
-%include "../../ch04-protected-mode/gdt/gdt.asm"
-%include "../../ch04-protected-mode/print_pm/print_string_pm.asm"
-%include "../../ch04-protected-mode/switch_to_pm.asm"
+%include "include/print_string.asm"
+%include "include/disk_load.asm"
+%include "include/gdt.asm"
+%include "include/print_string_pm.asm"
+%include "include/switch_to_pm.asm"
 
 [bits 32]
 BEGIN_PM:

@@ -182,6 +182,7 @@ int ata_identify(void) {
         identity[i] = port_word_in(ATA_DATA);
     }
 
+    (void)identity; /* presence check only; data not decoded yet */
     print("[ATA] Drive detected.\n");
     return 1;
 }

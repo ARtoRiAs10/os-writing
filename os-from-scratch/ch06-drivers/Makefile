@@ -5,7 +5,7 @@ LD   = ld
 ASM  = nasm
 QEMU = qemu-system-x86_64
 
-CFLAGS  = -ffreestanding -m32 -O0 -Wall -Wextra -Wno-unused-parameter
+CFLAGS  = -ffreestanding -fno-pie -fno-pic -m32 -O0 -Wall -Wextra -Werror -Wno-unused-parameter
 LDFLAGS = -m elf_i386
 
 C_SRCS = \
@@ -38,7 +38,7 @@ entry/kernel_entry.o: entry/kernel_entry.asm
 	$(ASM) $< -f elf -o $@
 
 boot/boot_sect.bin: boot/boot_sect.asm
-	$(ASM) $< -f bin -o $@
+	$(ASM) $< -f bin -i boot/ -o $@
 
 %.o: %.asm
 	$(ASM) $< -f elf -o $@

@@ -1,5 +1,7 @@
-; ch07-processes/entry/kernel_entry.asm
 [bits 32]
 [extern kernel_main]
-call kernel_main
-jmp $
+[global _start]
+
+_start:
+    call kernel_main
+    jmp $  ; kernel_main() must not return

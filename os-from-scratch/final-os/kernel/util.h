@@ -7,9 +7,15 @@ typedef unsigned short uint16_t;
 typedef unsigned int   uint32_t;
 typedef int            int32_t;
 
+#ifndef NULL
 #define NULL  0
+#endif
+#ifndef TRUE
 #define TRUE  1
+#endif
+#ifndef FALSE
 #define FALSE 0
+#endif
 
 /* Memory operations */
 void  mem_copy(char *src, char *dest, int n);

@@ -1,0 +1,5 @@
+{
+  "note": "Pre-upgrade baseline (commit 27b04d9), measured in this sandbox after installing nasm/qemu/multilib: ch02/ch03/ch04 build; ch05/ch06/ch07 FAIL (boot_sect.asm includes ../../ch03... paths that don't resolve from the chapter dir); final-os builds with ld _start warning + ata unused warnings and fails -Werror link checks (GOT/PIE); 0 tests.",
+  "build_exit": {"ch02": 0, "ch03": 0, "ch04": 0, "ch05": 2, "ch06": 2, "ch07": 2, "final-os": 2},
+  "tests": 0
+}
