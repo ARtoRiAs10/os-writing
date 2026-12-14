@@ -17,6 +17,9 @@
 [bits 16]
 
 start:
+    xor ax, ax
+    mov ds, ax
+    mov es, ax
     ; Set up 16-bit stack
     mov bp, 0x9000
     mov sp, bp

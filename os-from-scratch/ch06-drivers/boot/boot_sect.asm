@@ -6,6 +6,9 @@
 KERNEL_OFFSET equ 0x1000
 
 start:
+    xor ax, ax          ; DS=ES=0: SeaBIOS/QEMU may enter with garbage here,
+    mov ds, ax          ; and every string/disk access below relies on it.
+    mov es, ax
     mov [BOOT_DRIVE], dl
     mov bp, 0x9000
     mov sp, bp
@@ -18,7 +21,7 @@ start:
 [bits 16]
 load_kernel:
     mov bx, KERNEL_OFFSET
-    mov dh, 31
+    mov dh, 45  ; sectors to load (loop loader handles track crossings)
     mov dl, [BOOT_DRIVE]
     call disk_load
     ret

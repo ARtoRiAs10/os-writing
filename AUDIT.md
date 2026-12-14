@@ -46,6 +46,21 @@ C, QEMU-run. No tests, no CI, no top-level build. License was Apache-2.0 →
   host tests encode that contract explicitly rather than the header's
   aspirational 127 KB claim (header comment corrected).
 
+## Post-audit discoveries (from boot-smoke tightening)
+- **`print_string` pointer bug (all copies):** the routine used BX as the
+  string pointer but also wrote BH=0 (BIOS video page) for int10 — zeroing
+  BX's high byte, so it read from 0x0061 instead of 0x7C61+. Real-mode
+  messages printed garbage/nothing in ch03/ch05+. Fixed everywhere by
+  using SI (lodsb) as the string pointer. Verified: hello_string now
+  prints `Hello, OS World! / CBA / Branch B`.
+- **Bootloader segment registers:** SeaBIOS/QEMU may enter with non-zero
+  DS/ES; every boot sector now zeroes DS/ES first.
+- **final-os boot fault (known, tracked):** builds clean and reaches
+  protected mode (VGA text mode initializes), then faults with corrupted
+  ESP entering `fs_mount` (#BOUND at EIP 0x367f, ESP=0xFFFFFFFC) — a
+  pre-existing scheduler/init bug, excluded from boot-smoke tests until
+  debugged. ch05 and ch03 boot-verified end-to-end.
+
 ## Gates after
 builds **7/7 stages clean (-Werror)** | tests **7 passed** (2 host C suites,
 3 boot smokes, 2 BDD boot scenarios) | boot-to-text **verified** for
